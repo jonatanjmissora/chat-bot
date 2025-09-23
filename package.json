@@ -1,29 +1,33 @@
 {
-    "name": "base-bailey-memory",
-    "version": "1.0.0",
-    "description": "",
-    "main": "app.js",
-    "scripts": {
-        "prestart": "npx eslint . --no-ignore",
-        "pre-copy": "cd .. && npm run  copy.lib base-baileys-memory",
-        "start": "node app.js"
-    },
-    "keywords": [],
-    "dependencies": {
-        "@bot-whatsapp/bot": "latest",
-        "@bot-whatsapp/cli": "latest",
-        "@bot-whatsapp/database": "latest",
-        "@bot-whatsapp/provider": "latest",
-        "@bot-whatsapp/portal": "latest",
-        "@whiskeysockets/baileys": "6.5.0",
-        "wa-sticker-formatter": "4.4.4",
-        "cache-manager": "5.2.4"
-    },
-    "devDependencies": {
-        "@biomejs/biome": "2.2.4",
-        "eslint": "^8.52.0",
-        "eslint-plugin-bot-whatsapp": "latest"
-    },
-    "author": "",
-    "license": "ISC"
+	"name": "base-bailey-memory",
+	"version": "1.0.0",
+	"description": "",
+	"main": "app.js",
+	"type": "module",
+	"scripts": {
+		"prestart": "npx eslint . --no-ignore",
+		"pre-copy": "cd .. && npm run  copy.lib base-baileys-memory",
+		"start": "node app.js"
+	},
+	"keywords": [],
+	"dependencies": {
+		"@bot-whatsapp/bot": "latest",
+		"@bot-whatsapp/cli": "latest",
+		"@bot-whatsapp/database": "latest",
+		"@bot-whatsapp/portal": "latest",
+		"@bot-whatsapp/provider": "latest",
+		"@hono/node-server": "^1.19.4",
+		"@whiskeysockets/baileys": "6.5.0",
+		"cache-manager": "5.2.4",
+		"hono": "^4.9.8",
+		"twilio": "^5.9.0",
+		"wa-sticker-formatter": "4.4.4"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.2.4",
+		"eslint": "^8.52.0",
+		"eslint-plugin-bot-whatsapp": "latest"
+	},
+	"author": "",
+	"license": "ISC"
 }

@@ -47,16 +47,16 @@ const flowMenu = addKeyword(["menu", "Menu", "menú", "Menú", "MENU"]).addAnswe
 		"Lista de servicios y productos, elige una opcion \n*1.* - Maderoterapia \n*2.* - Limpieza facial \n*3.* - Limpieza corporal \n*4.* -Depilación laser \n*5.* - Hifu \n*0.* - Regresar",
 	],
 	{ capture: true },
-	async (ctx, { gotoFlow, fallback, flowDinamic }) => {
+	async (ctx, { gotoFlow, flowDynamic }) => {
 		const { body } = ctx
 		if (![0, 1, 2, 3, 4, 5].includes(body)) {
-			return fallback(
+			return await flowDynamic(
 				"Por favor, elige una opcion valida del *0* al *5*, ya que te encuentras dentro del *menu*"
 			)
 		}
 		switch (body) {
 			case "0":
-				return await flowDinamic("Saliendo de *menu*...", flowPrincipal)
+				return await flowDynamic("Saliendo de *menu*...", flowPrincipal)
 			case "1":
 				return gotoFlow(flowMaderoterapia)
 			case "2":
@@ -112,8 +112,8 @@ const flowWelcome = addKeyword(EVENTS.WELCOME)
 const main = async () => {
 	const adapterDB = new MockAdapter()
 	const adapterFlow = createFlow([
-		flowPrincipal,
-		flowWelcome,
+		// flowPrincipal,
+		// flowWelcome,
 		flowMenu,
 		flowMaderoterapia,
 		flowLimpiezaFacial,
